@@ -77,3 +77,8 @@ body,#root,main{min-width:0;width:100%}
  .favorites-page .page-heading{margin-bottom:24px}
  .site-footer .desktop-break{display:none}
 }
+
+.entry-content .context .eyebrow{font-size:11px}
+.entry-content .context>p{font-size:17px;line-height:1.65}
+.translator-detail{margin-top:48px;scroll-margin-top:24px}
+@media(max-width:700px){.entry-content .context>p{font-size:16px}.translator-detail{margin-top:36px}}

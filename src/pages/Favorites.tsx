@@ -1,7 +1,12 @@
-import { Link } from 'react-router-dom';
-import { ArrowUpRight,Bookmark } from 'lucide-react';
+﻿import { Link } from 'react-router-dom';
+import { ArrowUpRight, Bookmark } from 'lucide-react';
 import { dictionary } from '../data/dictionary';
 import { categories } from '../data/categories';
 import { sortedEntries } from '../utils/dictionary';
 import { BookmarkButton } from './Dictionary';
-export function Favorites({favorites,openWord,toggleFavorite}:{favorites:string[];openWord:(id:string)=>void;toggleFavorite:(id:string)=>void}){const entries=sortedEntries(dictionary.filter(e=>favorites.includes(e.id)));return <div className="page-shell favorites-page"><div className="page-heading"><div><p className="eyebrow">Your personal vocabulary</p><h1>The keepers.</h1><p className="page-intro">{entries.length} {entries.length===1?'word':'words'} worth keeping in your back pocket. Saved on this browser.</p></div><Bookmark size={38}/></div>{entries.length?<div className="favorite-list">{entries.map(e=><article className="favorite-row" key={e.id}><button onClick={()=>openWord(e.id)}><span className="eyebrow">{categories.find(c=>c.id===e.categoryId)?.name}</span><h2>{e.word} <ArrowUpRight size={26}/></h2><p>{e.englishDefinition}</p></button><BookmarkButton word={e.word} active onClick={()=>toggleFavorite(e.id)}/></article>)}</div>:<div className="empty-state"><span className="empty-mark" aria-hidden="true">↗</span><h2>Your collection starts here.</h2><p>Tap the bookmark beside any word to make it a keeper.</p><Link className="button dark" to="/dictionary">Find your favorites <ArrowUpRight/></Link></div>}</div>;}
+export function Favorites({ favorites, openWord, toggleFavorite }: { favorites: string[]; openWord: (id: string) => void; toggleFavorite: (id: string) => void }) {
+  const entries = sortedEntries(dictionary.filter(entry => favorites.includes(entry.id)));
+  return <div className="page-shell favorites-page"><div className="page-heading"><div className="keepers-title"><h1>The keepers.</h1>{entries.length > 0 && <span className="keepers-count">{entries.length}</span>}</div></div>
+    {entries.length ? <div className="favorite-list">{entries.map(entry => <article className="favorite-row" key={entry.id}><button onClick={() => openWord(entry.id)}><span className="eyebrow">{categories.find(category => category.id === entry.categoryId)?.name}</span><h2>{entry.word} <ArrowUpRight size={26} /></h2></button><BookmarkButton word={entry.word} active onClick={() => toggleFavorite(entry.id)} /></article>)}</div> : <div className="empty-state keepers-empty"><Bookmark size={44} strokeWidth={1.3} aria-hidden="true" /><h2>No keepers yet.</h2><Link className="button dark" to="/dictionary">Find your favorites <ArrowUpRight /></Link></div>}
+  </div>;
+}

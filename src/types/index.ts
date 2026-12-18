@@ -3,4 +3,4 @@ export interface DictionaryEntry {
  englishDefinition: string; arabicMeaning: string; usageContext: string; example: string;
  editorsNote: string; aliases: string[]; usageWarning?: string;
 }
-export type Mode = 'book' | 'explore';
+export type Mode = 'book' | 'explore' | 'search';

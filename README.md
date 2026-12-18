@@ -25,8 +25,8 @@ The production site is in `dist/`. Serve that folder over HTTP; opening `index.h
 ## Features
 
 - Animated gift opening and the complete personal dedication; revisit the cover or resume reading.
-- Book mode: one word per page, pronunciation where supplied, type, definition, Palestinian colloquial Arabic, use, example, note, warnings, category, position, progress, jump controls, previous/next, arrow keys and horizontal swipe. Focus in controls preserves their normal keyboard behavior.
-- Explore mode: alphabetical entries within expandable categories, category counts, English/Arabic/alias/category search, filter, expand/collapse all, and a shared selected word across modes.
+- Book mode: one word per page, pronunciation where supplied, type, definition, Palestinian colloquial Arabic, use, example, note, warnings, category, position, progress, previous/next, arrow keys and horizontal swipe. Focus in controls preserves their normal keyboard behavior.
+- Three distinct tabs: Chapters (expandable chapter lists), Search (English/Arabic/alias/category search), and Book Mode. No duplicate chapter filters. Reading selection and the preferred tab are saved.
 - Local bookmarks, random word, deterministic local-calendar word of the day.
 - Seventeen predefined corporate phrase translations; no AI service.
 - Ten-question exam with immediate feedback, saved progress, four score tiers, retry, personalized print certificate and closing message. Certificates celebrate completion at any score.
@@ -81,7 +81,7 @@ No GitHub repository is created or published by merely building locally. No secr
 ## Browser verification
 
 ```sh
-npx playwright install chromium
+npx playwright install chromium webkit
 npx playwright test
 ```
 

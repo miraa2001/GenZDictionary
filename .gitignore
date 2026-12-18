@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tsbuildinfo
+playwright-report/
+test-results/
+.npm-cache/
+.browser-cache/
+brand-reference.html
